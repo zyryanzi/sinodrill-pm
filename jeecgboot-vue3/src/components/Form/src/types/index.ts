@@ -91,6 +91,7 @@ export type ComponentType =
   | 'InputCountDown'
   | 'Select'
   | 'ApiSelect'
+  | 'ApiSelectSearch'
   | 'TreeSelect'
   | 'ApiTreeSelect'
   | 'ApiRadioGroup'

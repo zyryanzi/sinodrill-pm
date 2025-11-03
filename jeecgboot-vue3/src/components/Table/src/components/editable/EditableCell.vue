@@ -110,8 +110,12 @@
         // update-end--author:liaozhiyang---date:20250818---for：【issues/8680】editComponentProps可接受一个函数传入record
         const component = unref(getComponent);
         const apiSelectProps: Recordable = {};
+        const apiSelectSearchProps: Recordable = {};
         if (component === 'ApiSelect') {
           apiSelectProps.cache = true;
+        }
+        if (component === 'ApiSelectSearch') {
+          apiSelectSearchProps.cache = true;
         }
 
         const isCheckValue = unref(getIsCheckComp);
@@ -134,6 +138,7 @@
           getCalendarContainer: () => unref(table?.wrapRef.value) ?? document.body,
           placeholder: createPlaceholderMessage(unref(getComponent)),
           ...apiSelectProps,
+          ...apiSelectSearchProps,
           ...omit(compProps, 'onChange'),
           [valueField]: value,
         };

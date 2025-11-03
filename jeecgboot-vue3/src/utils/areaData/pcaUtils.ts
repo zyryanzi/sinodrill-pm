@@ -8,6 +8,7 @@ export const pcaa = freezeDeep(usePlatPcaaData())
  * 获取扁平化的省市区数据
  */
 function usePlatPcaaData() {
+  console.log('--areaList:', areaList);
   const {city_list: city, county_list: county, province_list: province} = areaList;
   const dataMap = new Map<string, Recordable>()
   const flatData: Recordable = {'86': province}

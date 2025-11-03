@@ -202,6 +202,19 @@ public class SysDictController {
 	}
 
 	/**
+	 * 获取字典数据
+	 * @param dictCode 字典code
+	 * @param dictCode 表名,文本字段,code字段  | 举例：sys_user,realname,id
+	 * @return
+	 */
+	@RequestMapping(value = "/dictItemsByCode", method = RequestMethod.GET)
+	public Result<List<DictModel>> dictItemsByCode(@RequestParam("dictCode") String dictCode,
+												   @RequestParam(value = "sign",required = false) String sign,
+												   HttpServletRequest request) {
+		return getDictItems(dictCode, sign, request);
+	}
+
+	/**
 	 * 【接口签名验证】
 	 * 【JSearchSelectTag下拉搜索组件专用接口】
 	 * 大数据量的字典表 走异步加载  即前端输入内容过滤数据
